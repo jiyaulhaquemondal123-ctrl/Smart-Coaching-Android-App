@@ -1,0 +1,312 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile and active coaching portal view.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "activePortal": { "type": "string", "enum": ["ADMIN", "TEACHER", "STUDENT", "PARENT"] },
+        "linkedStudentId": { "type": "string", "description": "Optional linked student document ID." },
+        "seeded": { "type": "boolean", "description": "Whether initial coaching sample records were seeded." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "email", "activePortal", "seeded", "createdAt", "updatedAt"]
+    },
+    "InstituteProfile": {
+      "title": "InstituteProfile",
+      "description": "Coaching institute website, contact, and UPI merchant configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "instituteName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "aboutText": { "type": "string" },
+        "admissionInfo": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "address": { "type": "string" },
+        "upiId": { "type": "string" },
+        "upiMerchantName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "instituteName", "tagline", "aboutText", "admissionInfo", "contactPhone", "contactEmail", "address", "upiId", "upiMerchantName", "createdAt", "updatedAt"]
+    },
+    "Batch": {
+      "title": "Batch",
+      "description": "Coaching batch with timing, teacher, capacity, and monthly fee.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "timing": { "type": "string" },
+        "days": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherPhone": { "type": "string" },
+        "monthlyFee": { "type": "integer" },
+        "capacity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "subject", "timing", "days", "teacherName", "teacherPhone", "monthlyFee", "capacity", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record with class, batch, and parent contact details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "name": { "type": "string" },
+        "gradeClass": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "phone": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "parentEmail": { "type": "string" },
+        "admissionRegNo": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentCode", "name", "gradeClass", "batchId", "batchName", "phone", "parentName", "parentPhone", "parentEmail", "admissionRegNo", "admissionDate", "active", "createdAt", "updatedAt"]
+    },
+    "Admission": {
+      "title": "Admission",
+      "description": "Confirmed online admission application and registration receipt metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "studentName": { "type": "string" },
+        "gradeClass": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "phone": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "parentEmail": { "type": "string" },
+        "admissionFee": { "type": "integer" },
+        "paymentMode": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "PENDING"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "registrationNumber", "studentName", "gradeClass", "batchId", "batchName", "phone", "parentName", "parentPhone", "parentEmail", "admissionFee", "paymentMode", "status", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Student fee invoice and UPI payment receipt record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "batchName": { "type": "string" },
+        "title": { "type": "string" },
+        "amount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PAID", "UNPAID"] },
+        "paymentMethod": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "paidAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "studentCode", "studentName", "parentPhone", "batchName", "title", "amount", "status", "paymentMethod", "transactionId", "receiptNumber", "dueDate", "paidAtMillis", "createdAt", "updatedAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance status for a student in a batch.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "parentPhone": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LATE"] },
+        "markedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "batchId", "batchName", "studentId", "studentName", "parentPhone", "date", "status", "markedBy", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Scheduled exam definition with subject breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "examName": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "examDate": { "type": "string" },
+        "subjectsSpec": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "examName", "batchId", "batchName", "examDate", "subjectsSpec", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Published student marksheet with subject scores, percentage, and grade.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "examId": { "type": "string" },
+        "examName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "batchName": { "type": "string" },
+        "subjectScoresSpec": { "type": "string" },
+        "obtainedMarks": { "type": "integer" },
+        "totalMaxMarks": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "examId", "examName", "studentId", "studentCode", "studentName", "batchName", "subjectScoresSpec", "obtainedMarks", "totalMaxMarks", "percentage", "grade", "createdAt", "updatedAt"]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Live or recorded online class schedule and meeting link.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "batchId": { "type": "string" },
+        "batchName": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "scheduleDateTime": { "type": "string" },
+        "meetingLink": { "type": "string" },
+        "recorded": { "type": "boolean" },
+        "durationMinutes": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "batchId", "batchName", "teacherName", "scheduleDateTime", "meetingLink", "recorded", "durationMinutes", "notes", "createdAt", "updatedAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Notification and automation alert log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "recipientRole": { "type": "string" },
+        "recipientPhone": { "type": "string" },
+        "channel": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "recipientRole", "recipientPhone", "channel", "readFlag", "createdAt", "updatedAt"]
+    },
+    "WebsiteCourse": {
+      "title": "WebsiteCourse",
+      "description": "Course listed on the coaching institute public website.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "duration": { "type": "string" },
+        "feeText": { "type": "string" },
+        "highlights": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "duration", "feeText", "highlights", "active", "createdAt", "updatedAt"]
+    },
+    "WebsiteTeacher": {
+      "title": "WebsiteTeacher",
+      "description": "Faculty teacher profile displayed on website and parent contact directory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "qualification": { "type": "string" },
+        "experience": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "subject", "qualification", "experience", "phone", "email", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and active portal selection."
+    },
+    "/users/{userId}/institute/{docId}": {
+      "schema": { "$ref": "#/entities/InstituteProfile" },
+      "description": "Institute website and UPI configuration."
+    },
+    "/users/{userId}/batches/{batchId}": {
+      "schema": { "$ref": "#/entities/Batch" },
+      "description": "Coaching institute batches."
+    },
+    "/users/{userId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled students and parent contact information."
+    },
+    "/users/{userId}/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/Admission" },
+      "description": "Confirmed online admissions."
+    },
+    "/users/{userId}/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Fee invoices and paid receipts."
+    },
+    "/users/{userId}/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Daily student attendance entries."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Scheduled exams."
+    },
+    "/users/{userId}/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Student marksheets and grades."
+    },
+    "/users/{userId}/liveClasses/{classId}": {
+      "schema": { "$ref": "#/entities/LiveClass" },
+      "description": "Live and recorded classes."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "In-app notifications and automation alert logs."
+    },
+    "/users/{userId}/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/WebsiteCourse" },
+      "description": "Courses showcased on the coaching website."
+    },
+    "/users/{userId}/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/WebsiteTeacher" },
+      "description": "Coaching faculty and teachers."
+    }
+  }
+}

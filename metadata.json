@@ -1,0 +1,6 @@
+{
+  "name": "Smart Coaching",
+  "description": "Coaching Institute Management Android App with Admin, Teacher, Student, and Parent portals, real-time Firestore sync, UPI fee payments, PDF receipts/marksheets, live classes, attendance, and multi-language support (English, Bengali, Hindi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
