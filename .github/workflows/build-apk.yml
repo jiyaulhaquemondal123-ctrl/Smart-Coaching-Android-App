@@ -7,6 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -18,15 +19,16 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Accept Android SDK licenses and ensure SDK 36.1
+      - name: Accept Android SDK licenses
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           SDKMANAGER="$(command -v sdkmanager || find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1)"
           echo "Using SDK_ROOT=$SDK_ROOT, SDKMANAGER=$SDKMANAGER"
           if [ -n "$SDKMANAGER" ]; then
             yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
-            "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "platforms;android-36.1" "build-tools;36.0.0" || true
           fi
+          mkdir -p "$SDK_ROOT/licenses"
+          ls -la "$SDK_ROOT/licenses"
 
       - name: Generate debug keystore
         run: |
