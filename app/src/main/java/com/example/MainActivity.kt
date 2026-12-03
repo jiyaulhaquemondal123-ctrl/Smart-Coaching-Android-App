@@ -26,6 +26,7 @@ import com.example.ui.theme.PrimaryBlue
 import com.example.ui.theme.SmartCoachingTheme
 import com.example.ui.viewmodel.CoachingViewModel
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
@@ -33,6 +34,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -53,8 +55,17 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val scope = rememberCoroutineScope()
-            val firebaseUser by Firebase.auth.authStateFlow()
-                .collectAsStateWithLifecycle(initialValue = Firebase.auth.currentUser)
+            val isFirebaseReady = remember {
+                FirebaseApp.getApps(applicationContext).isNotEmpty() ||
+                    runCatching { FirebaseApp.initializeApp(applicationContext) != null }.getOrDefault(false)
+            }
+            val authFlow = remember(isFirebaseReady) {
+                if (isFirebaseReady) Firebase.auth.authStateFlow() else flowOf(null)
+            }
+            val initialUser = remember(isFirebaseReady) {
+                if (isFirebaseReady) Firebase.auth.currentUser else null
+            }
+            val firebaseUser by authFlow.collectAsStateWithLifecycle(initialValue = initialUser)
             val language by prefsRepository.selectedLanguage
                 .collectAsStateWithLifecycle(initialValue = AppLanguage.ENGLISH)
             val preferredPortal by prefsRepository.preferredPortal

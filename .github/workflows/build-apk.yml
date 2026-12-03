@@ -48,6 +48,19 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
+      - name: Restore google-services.json from secret if configured
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ] && [ ! -f app/google-services.json ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            echo "Restored app/google-services.json from GitHub Secret."
+          elif [ -f app/google-services.json ]; then
+            echo "Using repository app/google-services.json."
+          else
+            echo "Notice: app/google-services.json not in repo and GOOGLE_SERVICES_JSON secret not set."
+          fi
+
       - name: Check project config files
         run: |
           ls -la
